@@ -1,7 +1,5 @@
-package polymorphia;
+package polymorphia.map;
 import polymorphia.game.*;
-import polymorphia.map.NetworkMap;
-import polymorphia.map.Node;
 
 public class CyberDefenderTest {
     public static void main(String[] args) {

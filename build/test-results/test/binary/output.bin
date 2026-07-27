@@ -1,0 +1,164 @@
+
+dScenario: A Knight moves if nothing is in the current room [90m# features/characters.feature:6[0m
+K  [33mGiven [0m[33ma fully-connected maze with the following rooms:[0m
+    | Starting |
+    | Final    |
+D  [36mAnd [0m[36ma knight named Galahad in the Starting room[0m
+.  [36mWhen [0m[36mGalahad plays a turn[0m
+5  [36mThen [0m[36mFinal room contains Galahad[0m
+
+kScenario: A Knight will fight a Creature even if he can run away [90m# features/characters.feature:16[0m
+K  [33mGiven [0m[33ma fully-connected maze with the following rooms:[0m
+    | Starting  |
+    | OtherRoom |
+D  [36mAnd [0m[36ma knight named Galahad in the Starting room[0m
+C  [36mAnd [0m[36ma creature named Ogre in the Starting room[0m
+.  [36mWhen [0m[36mGalahad plays a turn[0m
+/  [36mThen [0m[36mOgre lost some health[0m
+
+iScenario: A Knight will eat food if no creature is in the room [90m# features/characters.feature:27[0m
+K  [33mGiven [0m[33ma fully-connected maze with the following rooms:[0m
+    | Starting  |
+    | OtherRoom |
+M  [36mAnd [0m[36mthe Starting room contains the following food items:[0m
+    | Name    | Value |
+    | cupcake | 1.0   |
+D  [36mAnd [0m[36ma knight named Galahad in the Starting room[0m
+.  [36mWhen [0m[36mGalahad plays a turn[0m
+F  [36mThen [0m[36mthe Starting room no longer contains cupcake[0m
+8  [36mAnd [0m[36mGalahad is in the Starting room[0m
+9  [36mAnd [0m[36mGalahad has gained 1.0 in health[0m
+
+eScenario: Behavior of a Glutton                            [90m# features/characters.feature:42[0m
+K  [33mGiven [0m[33ma fully-connected maze with the following rooms:[0m
+    | Starting |
+    | Final    |
+B  [36mAnd [0m[36ma glutton named Tiny in the Starting room[0m
+M  [36mAnd [0m[36mthe Starting room contains the following food items:[0m
+    | Name    | Value |
+    | cupcake | 1.0   |
++  [36mWhen [0m[36mTiny plays a turn[0m
+F  [36mThen [0m[36mthe Starting room no longer contains cupcake[0m
+6  [36mAnd [0m[36mTiny has gained 1.0 in health[0m
+
+hScenario: Glutton will fight a Creature if he cannot run away [90m# features/characters.feature:56[0m
+K  [33mGiven [0m[33ma fully-connected maze with the following rooms:[0m
+    | OnlyRoom |
+H  [36mAnd [0m[36ma glutton named Eats-a-lot in the OnlyRoom room[0m
+C  [36mAnd [0m[36ma creature named Ogre in the OnlyRoom room[0m
+1  [36mWhen [0m[36mEats-a-lot plays a turn[0m
+/  [36mThen [0m[36mOgre lost some health[0m
+
+nScenario: Coward will run away if it can                            [90m# features/characters.feature:67[0m
+;  [33mGiven [0m[33ma maze with the following rooms:[0m
+    | Starting  |
+    | OtherRoom |
+    | Third     |
+    | Fourth    |
+V  [36mAnd [0m[36meach room is connected to 2 other rooms via 1-way connections[0m
+/  [36mAnd [0m[36ma coward named RunAway[0m
+8  [36mAnd [0m[36mRunAway is in the Starting room[0m
+.  [36mAnd [0m[36ma creature named Ogre[0m
+5  [36mAnd [0m[36mOgre is in the Starting room[0m
+=  [36mAnd [0m[36mfood Popcorn is in the Starting room[0m
+.  [36mWhen [0m[36mRunAway plays a turn[0m
+7  [36mThen [0m[36mOgre did not lose some health[0m
+1  [36mAnd [0m[36mRunAway lost some health[0m
+@  [36mAnd [0m[36mRunAway is now not in the Starting room[0m
+
+vScenario: Glutton will eat food if it is available over fighting or running [90m# features/characters.feature:87[0m
+K  [33mGiven [0m[33ma fully-connected maze with the following rooms:[0m
+    | Starting  |
+    | OtherRoom |
+M  [36mAnd [0m[36mthe Starting room contains the following food items:[0m
+    | Name  | Value |
+    | apple | 1.0   |
+H  [36mAnd [0m[36ma glutton named Eats-a-lot in the Starting room[0m
+C  [36mAnd [0m[36ma creature named Ogre in the Starting room[0m
+1  [36mWhen [0m[36mEats-a-lot plays a turn[0m
+<  [36mThen [0m[36mEats-a-lot is in the Starting room[0m
+<  [36mAnd [0m[36mthe Starting room has no food items[0m
+<  [36mAnd [0m[36mEats-a-lot has gained 1.0 in health[0m
+6  [36mAnd [0m[36mOgre did not lose some health[0m
+	
+	…Scenario: A Demon will fight a Glutton even when food and neighboring rooms are available [90m# features/characters.feature:105[0m
+	K  [33mGiven [0m[33ma fully-connected maze with the following rooms:[0m
+	    | Starting  |
+	    | OtherRoom |
+	H  [36mAnd [0m[36ma glutton named Eats-a-lot in the Starting room[0m
+	A  [36mAnd [0m[36ma demon named Satan in the Starting room[0m
+	M  [36mAnd [0m[36mthe Starting room contains the following food items:[0m
+	    | Name  | Value |
+	    | apple | 1.0   |
+	,  [36mWhen [0m[36mSatan plays a turn[0m
+	5  [36mThen [0m[36mEats-a-lot lost some health[0m
+	/  [36mAnd [0m[36mSatan lost some health[0m
+
+
+
+cScenario: Play the simplest game                            [90m# features/gamePlay.feature:7[0m
+
+@  [33mGiven [0m[33ma maze with the following attributes:[0m
+
+     | number of rooms     | 1 |
+
+     | number of knights   | 1 |
+
+     | number of creatures | 1 |
+
+@  [36mWhen [0m[36mthe game is played in the created maze[0m
+
+*  [36mThen [0m[36mthe game is over[0m
+
+N  [36mAnd [0m[36mall the adventurers or all of the creatures have died[0m
+
+dScenario: Play a complicated game                           [90m# features/gamePlay.feature:19[0m
+@  [33mGiven [0m[33ma maze with the following attributes:[0m
+"    | number of rooms      | 7  |
+"    | number of food items | 20 |
+"    | number of knights    | 4  |
+"    | number of gluttons   | 3  |
+"    | number of cowards    | 1  |
+"    | number of creatures  | 5  |
+"    | number of demons     | 2  |
+@  [36mWhen [0m[36mthe game is played in the created maze[0m
+*  [36mThen [0m[36mthe game is over[0m
+N  [36mAnd [0m[36mall the adventurers or all of the creatures have died[0m
+
+TScenario: Fighting                          [90m# features/gamePlay.feature:35[0m
+>  [33mGiven [0m[33man adventurer "Bilbo" with health 5[0m
+:  [36mAnd [0m[36ma creature "Goblin" with health 3[0m
+,  [36mWhen [0m[36mthis fight occurs:[0m
+    | foe    | roll |
+    | Bilbo  | 4    |
+    | Goblin | 2    |
+0  [36mThen [0m[36m"Bilbo" has health 4.5[0m
+0  [36mAnd [0m[36m"Goblin" has health 0.5[0m
+
+{Scenario: Play a game in a unidirectional, randomly-distributed maze               [90m# features/gamePlay.feature:48[0m
+e  [33mGiven [0m[33ma unidirectional, randomly-distributed maze with the following attributes:[0m
+,    | number of rooms                | 11 |
+,    | number of connections per room | 3  |
+,    | number of food items           | 10 |
+,    | number of knights              | 3  |
+,    | number of gluttons             | 2  |
+,    | number of cowards              | 1  |
+,    | number of creatures            | 5  |
+,    | number of demons               | 2  |
+@  [36mWhen [0m[36mthe game is played in the created maze[0m
+*  [36mThen [0m[36mthe game is over[0m
+N  [36mAnd [0m[36mall the adventurers or all of the creatures have died[0m
+
+~Scenario: Play a game in a bidirectional, sequentially-distributed maze               [90m# features/gamePlay.feature:64[0m
+h  [33mGiven [0m[33ma bidirectional, sequentially-distributed maze with the following attributes:[0m
+,    | number of rooms                | 11 |
+,    | number of connections per room | 3  |
+,    | number of food items           | 10 |
+,    | number of knights              | 3  |
+,    | number of gluttons             | 2  |
+,    | number of cowards              | 1  |
+,    | number of creatures            | 5  |
+,    | number of demons               | 2  |
+@  [36mWhen [0m[36mthe game is played in the created maze[0m
+*  [36mThen [0m[36mthe game is over[0m
+N  [36mAnd [0m[36mall the adventurers or all of the creatures have died[0m

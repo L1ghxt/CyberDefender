@@ -1,9 +1,8 @@
-package polymorphia.attackers.Attackerfactory;
+package polymorphia.attackers; // package polymorphia.attackers.Attackerfactory;
 
-import polymorphia.attackers.Attacker;
 import polymorphia.attackers.strategies.*;
 
-public class AttackFactory {
+public class AttackerFactory {
 
     public static Attacker createPhishingAttack() {
         return new Attacker(new PhishingStrategy());
