@@ -5,6 +5,27 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "NetworkMapTest",
+            "request": "launch",
+            "mainClass": "polymorphia.map.NetworkMapTest",
+            "projectName": "CyberDefender"
+        },
+        {
+            "type": "java",
+            "name": "NodeTest",
+            "request": "launch",
+            "mainClass": "polymorphia.map.NodeTest",
+            "projectName": "CyberDefender"
+        },
+        {
+            "type": "java",
+            "name": "CyberDefenderTest",
+            "request": "launch",
+            "mainClass": "polymorphia.map.CyberDefenderTest",
+            "projectName": "CyberDefender"
+        },
+        {
             "type": "jdk",
             "request": "launch",
             "name": "Launch Java App"

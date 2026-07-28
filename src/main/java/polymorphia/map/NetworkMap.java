@@ -1,12 +1,17 @@
 package polymorphia.map;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class NetworkMap {
 
-    void addNode(Node node) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    private List<Node> nodes = new ArrayList<>();
+
+    public void addNode(Node node) {
+        nodes.add(node);
     }
 
-    Iterable<Node> getNodes() {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public Iterable<Node> getNodes() {
+        return nodes;
     }
 }

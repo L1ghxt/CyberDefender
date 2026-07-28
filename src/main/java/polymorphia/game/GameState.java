@@ -4,7 +4,13 @@ import polymorphia.map.NetworkMap;
 
 public class GameState {
 
+    private NetworkMap map;
+
     public GameState(NetworkMap map) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.map = map;
+    }
+
+    public NetworkMap getMap() {
+        return map;
     }
 }

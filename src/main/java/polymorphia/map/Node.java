@@ -32,8 +32,8 @@ public class Node {
         return infected;
     }
 
-    String getSecurityLevel() {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public int getSecurityLevel() {
+        return securityLevel;
     }
 }
 
